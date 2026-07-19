@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Recipe List{% endblock %}
+
+{% block content %}
+<style>
+    table {
+        width: 80%;
+        margin: 20px auto;
+        border-collapse: collapse;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+        padding: 10px 15px;
+        border: 1px solid #ddd;
+    }
+
+    th {
+        background-color: #f4f4f4;
+        font-weight: bold;
+    }
+
+    tr:hover {
+        background-color: #f1f1f1;
+    }
+
+    caption {
+        caption-side: top;
+        font-size: 1.5em;
+        margin: 10px;
+    }
+</style>
+<div class="intro">
+    <h1>Recipe List</h1>
+    {% if recepies %}
+    <table>
+        <caption>List of Recipes</caption>
+        <tr>
+            <th>S.no</th>
+            <th>Name</th>
+            <th>calories</th>
+            <th>protein</th>
+            <th>fat</th>
+            <th>carbohydrates</th>
+        </tr>
+        {% for recipe in recepies %}
+        <tr>
+            <td>{{ forloop.counter}}</td>
+            <td>{{ recipe.Name }}</td>
+            <td>{{ recipe.calaries }}</td>
+            <td>{{ recipe.protien }}</td>
+            <td>{{ recipe.fat }}</td>
+            <td>{{ recipe.carbohydrates }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    {% endif %}
+</div>
+{% endblock %}
